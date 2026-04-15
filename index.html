@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amor</title>
+
+<style>
+body {
+    margin: 0;
+    background: #f3eee7;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* TEXTO */
+.texto {
+    position: absolute;
+    left: 60px;
+    top: 120px;
+    width: 420px;
+    color: #5a4a42;
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+/* CONTADOR */
+.tiempo {
+    margin-top: 40px;
+    font-size: 20px;
+}
+
+/* FOTO */
+.photo {
+    position: absolute;
+    right: 120px;
+    bottom: 40px;
+    width: 400px;
+    height: 500px;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* BOTÓN */
+.play-btn {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+}
+
+.play-btn:hover {
+    background: #ff1a1a;
+}
+
+/* CORAZONES */
+.fall {
+    position: absolute;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    from { transform: translateY(-10vh); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .texto {
+        left: 20px;
+        top: 40px;
+        width: calc(100% - 40px);
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .tiempo {
+        font-size: 16px;
+    }
+
+    .photo {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 55%;
+        width: 80%;
+        height: auto;
+    }
+
+    .photo img {
+        height: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="texto">
+<p><b>Para el amor de mi alma:</b></p>
+
+<p>Si pudiera elegir un lugar seguro, sería a tu lado.</p>
+
+<p>Amo cada parte de ti.</p>
+
+<p>— I Love You!</p>
+
+<div class="tiempo" id="contador"></div>
+</div>
+
+<div class="photo">
+    <img src="nosotros.jfif" alt="Nuestra foto">
+</div>
+
+<!-- 🎵 AUDIO -->
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💖 BOTÓN -->
+<button class="play-btn" onclick="iniciarMusica()">💖 Reproducir música</button>
+
+<script>
+// 🎨 COLORES
+const colores = ["#ff4d4d", "#ff1a1a", "#ff6666", "#ff8080", "#ffb3b3"];
+
+// ❤️ LLUVIA
+function lluvia() {
+    let h = document.createElement("div");
+    h.className = "fall";
+    h.innerHTML = "❤";
+
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (10 + Math.random()*20) + "px";
+    h.style.color = colores[Math.floor(Math.random()*colores.length)];
+    h.style.animationDuration = (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 9000);
+}
+setInterval(lluvia, 180);
+
+// ⏰ CONTADOR
+const inicio = new Date("2025-01-14 00:00:00");
+
+function actualizarTiempo() {
+    const ahora = new Date();
+    let diff = ahora - inicio;
+
+    let dias = Math.floor(diff / (1000*60*60*24));
+    let horas = Math.floor(diff / (1000*60*60) % 24);
+    let min = Math.floor(diff / (1000*60) % 60);
+    let seg = Math.floor(diff / 1000 % 60);
+
+    document.getElementById("contador").innerHTML =
+    `Mi amor por ti comenzó hace...<br>
+     ${dias} días ${horas} horas ${min} minutos ${seg} segundos`;
+}
+setInterval(actualizarTiempo, 1000);
+
+// 🎵 FUNCIÓN MÚSICA
+function iniciarMusica() {
+    const audio = document.getElementById("musica");
+    audio.currentTime = 23;
+    audio.volume = 0;
+
+    audio.play();
+
+    // fade in (sube volumen poco a poco)
+    let vol = 0;
+    let fade = setInterval(() => {
+        if (vol < 1) {
+            vol += 0.05;
+            audio.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+
+    // ocultar botón
+    document.querySelector(".play-btn").style.display = "none";
+}
+</script>
+
+</body>
+</html>
